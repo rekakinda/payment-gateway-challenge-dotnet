@@ -10,6 +10,7 @@ public sealed class PaymentServiceTests
 {
     private const string AuthorizedCard = "2222405343248877";
     private const string DeclinedCard = "2222405343248878";
+    private const string BankUnavailableCard = "2222405343248870";
 
     private static readonly DateTimeOffset Now = new(2026, 12, 4, 10, 0, 0, TimeSpan.Zero);
 
@@ -133,7 +134,7 @@ public sealed class PaymentServiceTests
     {
         // Arrange
         PaymentService service = CreateService(FakeBankClient.IsUnavailable());
-        PostPaymentRequest request = Request();
+        PostPaymentRequest request = Request(BankUnavailableCard);
 
         // Act
         Task act() => service.ProcessAsync(request, CancellationToken.None);
