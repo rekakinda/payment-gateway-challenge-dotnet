@@ -1,18 +1,25 @@
-﻿using PaymentGateway.Api.Models;
+﻿using System.Collections.Concurrent;
+
+using PaymentGateway.Api.Models;
 
 namespace PaymentGateway.Api.Services;
 
 public class PaymentsRepository
 {
-    public List<Payment> Payments = new();
+    private readonly ConcurrentDictionary<Guid, Payment> _payments = new();
+
+    public int Count => _payments.Count;
 
     public void Add(Payment payment)
     {
-        Payments.Add(payment);
+        if (!_payments.TryAdd(payment.Id, payment))
+        {
+            throw new InvalidOperationException($"A payment with id {payment.Id} already exists.");
+        }
     }
 
     public Payment? Get(Guid id)
     {
-        return Payments.FirstOrDefault(p => p.Id == id);
+        return _payments.TryGetValue(id, out Payment? payment) ? payment : null;
     }
 }

@@ -11,4 +11,15 @@ public sealed class PostPaymentResponse
     public required int ExpiryYear { get; init; }
     public required string Currency { get; init; }
     public required int Amount { get; init; }
+
+    public static PostPaymentResponse From(Payment payment) => new()
+    {
+        Id = payment.Id,
+        Status = payment.Status,
+        CardNumberLastFour = payment.CardNumberLastFour,
+        ExpiryMonth = payment.ExpiryMonth,
+        ExpiryYear = payment.ExpiryYear,
+        Currency = payment.Currency,
+        Amount = payment.Amount
+    };
 }
