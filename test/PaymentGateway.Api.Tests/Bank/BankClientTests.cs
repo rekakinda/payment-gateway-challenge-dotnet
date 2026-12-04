@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 
 using PaymentGateway.Api.Bank;
+using PaymentGateway.Api.Tests.Fakes;
 
 namespace PaymentGateway.Api.Tests.Bank;
 

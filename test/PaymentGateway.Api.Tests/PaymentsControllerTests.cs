@@ -12,7 +12,7 @@ using PaymentGateway.Api.Controllers;
 using PaymentGateway.Api.Enums;
 using PaymentGateway.Api.Models;
 using PaymentGateway.Api.Services;
-using PaymentGateway.Api.Tests.Services;
+using PaymentGateway.Api.Tests.Fakes;
 
 namespace PaymentGateway.Api.Tests;
 

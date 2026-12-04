@@ -1,6 +1,6 @@
 using PaymentGateway.Api.Bank;
 
-namespace PaymentGateway.Api.Tests.Services;
+namespace PaymentGateway.Api.Tests.Fakes;
 
 public sealed class FakeBankClient(Func<BankAuthorizationRequest, BankAuthorizationResult> respond) : IBankClient
 {

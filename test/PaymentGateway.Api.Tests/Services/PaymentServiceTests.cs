@@ -2,6 +2,7 @@ using PaymentGateway.Api.Bank;
 using PaymentGateway.Api.Enums;
 using PaymentGateway.Api.Models.Requests;
 using PaymentGateway.Api.Services;
+using PaymentGateway.Api.Tests.Fakes;
 using PaymentGateway.Api.Validation;
 
 namespace PaymentGateway.Api.Tests.Services;

@@ -1,4 +1,5 @@
 using PaymentGateway.Api.Models.Requests;
+using PaymentGateway.Api.Tests.Fakes;
 using PaymentGateway.Api.Validation;
 
 namespace PaymentGateway.Api.Tests.Validation;

@@ -1,4 +1,4 @@
-namespace PaymentGateway.Api.Tests;
+namespace PaymentGateway.Api.Tests.Fakes;
 
 public sealed class FixedTimeProvider(DateTimeOffset utcNow) : TimeProvider
 {

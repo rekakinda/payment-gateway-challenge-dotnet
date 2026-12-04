@@ -1,4 +1,4 @@
-namespace PaymentGateway.Api.Tests.Bank;
+namespace PaymentGateway.Api.Tests.Fakes;
 
 public sealed class StubHttpMessageHandler(
     Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> respond) : HttpMessageHandler
