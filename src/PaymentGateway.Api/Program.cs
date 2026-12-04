@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 
+using PaymentGateway.Api.Bank;
 using PaymentGateway.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +14,14 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddSingleton<PaymentsRepository>();
+
+BankOptions bankOptions = builder.Configuration.GetSection(BankOptions.SectionName).Get<BankOptions>()
+    ?? throw new InvalidOperationException($"Missing '{BankOptions.SectionName}' configuration.");
+builder.Services.AddHttpClient<IBankClient, BankClient>(client =>
+{
+    client.BaseAddress = bankOptions.BaseUrl;
+    client.Timeout = bankOptions.Timeout;
+});
 
 var app = builder.Build();
 
